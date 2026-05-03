@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>GenLayer 3D Multiplayer Racing</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Three.js Canvas Container -->
+    <div id="game-container"></div>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+      
+      <!-- Login / Lobby Scene -->
+      <div id="scene-login" class="scene active">
+        <div class="panel">
+          <div class="genlayer-logo-container" id="logo-holder"></div>
+          <h1>GenLayer Racing</h1>
+          <input type="text" id="username" placeholder="Enter Username..." maxlength="12" />
+          <div class="color-picker" style="margin: 20px 0;">
+            <button class="color-btn selected" style="background: #FF2E93" data-color="#FF2E93"></button>
+            <button class="color-btn" style="background: #00F0FF" data-color="#00F0FF"></button>
+            <button class="color-btn" style="background: #00FF00" data-color="#00FF00"></button>
+            <button class="color-btn" style="background: #FFD700" data-color="#FFD700"></button>
+          </div>
+          <button id="btn-join">Join Race Channel</button>
+        </div>
+      </div>
+
+      <!-- HUD -->
+      <div id="scene-hud" class="scene">
+        <div class="hud-top">
+          <div class="speedometer"><span id="speed-val">0</span> MPH</div>
+          <div class="distance">Dist to Finish: <span id="dist-val">5000</span>m</div>
+        </div>
+        
+        <!-- Mobile Controls Overlay -->
+        <div class="mobile-controls">
+          <div class="control-row">
+            <button class="ctrl-btn" id="btn-left">◀</button>
+            <button class="ctrl-btn" id="btn-right">▶</button>
+          </div>
+          <div class="control-row">
+            <button class="ctrl-btn" id="btn-brake">Brake</button>
+            <button class="ctrl-btn primary" id="btn-accel">Accelerate</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div id="scene-leaderboard" class="scene">
+        <div class="panel">
+          <h1>Race Results</h1>
+          <p style="color:var(--text-muted); margin-bottom: 20px;">Data secured by GenLayer Intelligent Contract</p>
+          <div class="lb-table" id="lb-content">
+            <!-- Results injected here -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
