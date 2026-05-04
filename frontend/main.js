@@ -295,13 +295,21 @@ function renderObstacles(obsList) {
 }
 
 document.getElementById('btn-join').addEventListener('click', () => {
+  const btn = document.getElementById('btn-join');
+  btn.innerText = "Connecting...";
   const username = document.getElementById('username').value.trim() || 'Racer';
-  socket = io('http://localhost:3000');
+  socket = io('https://genlayer-racecars.onrender.com');
   
   socket.on('connect', () => {
+    btn.innerText = "Join Race Channel";
     sceneLogin.classList.remove('active');
     sceneHud.classList.add('active');
     socket.emit('join_game', { username, color: selectedColor });
+  });
+
+  socket.on('connect_error', (err) => {
+    btn.innerText = "Join Race Channel";
+    alert("Connection to server failed. Is the Render backend deployed and running?");
   });
 
   socket.on('error_msg', (msg) => alert(msg));
